@@ -17,11 +17,14 @@ exec: /start.sh
 addr: ":9090"
 access-key-id:      ${S3_ACCESS_KEY_ID}
 secret-access-key:  ${S3_SECRET_ACCESS_KEY}
+l0-retention-check-interval: 1h
+levels:
+  - interval: 1h
 snapshot:
-  interval: 6h
+  interval: 24h
   retention: 720h
 validation:
-  interval: 12h
+  interval: 24h
 dbs:
 - path:             /data/db.sqlite3
   replica:
